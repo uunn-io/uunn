@@ -47,6 +47,24 @@ export const createVoteInput = z.object({
     documentIds: z.array(uuid).max(20, "Too many attachments").default([]),
 });
 
+// Inputs to the Gemini drafting endpoints. Capped so a single request can't
+// push an arbitrarily large prompt through our API key.
+export const aiDraftInput = z.object({
+    templateType: z.string().max(100),
+    data: z.object({
+        title: z.string().max(500),
+        date: z.string().max(100),
+        narrative: z.string().max(10_000),
+        solution: z.string().max(10_000),
+        voteThreshold: z.string().max(200),
+        voteDate: z.string().max(100),
+        memberMessage: z.string().max(5_000),
+        unionName: z.string().max(200).optional(),
+    }),
+});
+
+export const AI_MAX_DOCUMENT_CHARS = 100_000;
+
 export const updateDocumentInput = z.object({
     docId: uuid,
     contentBlob: encryptedPayload,

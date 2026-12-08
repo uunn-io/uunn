@@ -3,9 +3,10 @@
 import { supabaseAdmin } from '@/lib/supabase';
 import { auth } from '@/auth';
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { validate, updateDocumentInput, uuid, encryptedPayload, iv as ivSchema } from '@/lib/validation';
+import { validate, updateDocumentInput, uuid, encryptedPayload, iv as ivSchema, aiDraftInput, AI_MAX_DOCUMENT_CHARS } from '@/lib/validation';
 import { verifyMembership } from '@/lib/auth-helpers';
 import { rateLimit } from '@/lib/rate-limit';
+import { RATE_LIMITS } from '@/lib/constants';
 import { recordActivity } from '@/lib/activity';
 import { logError } from '@/lib/log';
 import { getLocale } from 'next-intl/server';
@@ -144,6 +145,13 @@ export async function generateDocumentDraftAction(
     const session = await auth();
     if (!session?.user?.id) return { error: "Not authenticated" };
 
+    // Anyone can sign up, and every call here is billed to our Gemini key, so
+    // bound both how often and how much.
+    const v = validate(aiDraftInput, { templateType, data });
+    if ('error' in v) return { error: "Invalid input" };
+    const { allowed } = rateLimit(`ai:${session.user.id}`, RATE_LIMITS.AI_REQUESTS.max, RATE_LIMITS.AI_REQUESTS.windowMs);
+    if (!allowed) return { error: "Too many AI requests. Please try again later." };
+
     const apiKey = process.env.GEMINI_API_KEY || "";
     if (!apiKey) {
         return { error: "Gemini API Key is not configured" };
@@ -192,13 +200,19 @@ export async function formalizeDocumentAction(markdownContent: string): Promise<
     const session = await auth();
     if (!session?.user?.id) return { error: "Not authenticated" };
 
+    if (typeof markdownContent !== 'string' || !markdownContent.trim()) {
+        return { error: "Document content is empty" };
+    }
+    if (markdownContent.length > AI_MAX_DOCUMENT_CHARS) {
+        return { error: "Document content is too long" };
+    }
+
+    const { allowed } = rateLimit(`ai:${session.user.id}`, RATE_LIMITS.AI_REQUESTS.max, RATE_LIMITS.AI_REQUESTS.windowMs);
+    if (!allowed) return { error: "Too many AI requests. Please try again later." };
+
     const apiKey = process.env.GEMINI_API_KEY || "";
     if (!apiKey) {
         return { error: "Gemini API Key is not configured" };
-    }
-
-    if (!markdownContent.trim()) {
-        return { error: "Document content is empty" };
     }
 
     const { FORMALIZE_PROMPT } = await import('@/lib/document-templates');

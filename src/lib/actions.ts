@@ -236,8 +236,9 @@ export async function deleteAccountAction() {
  * derive the user's private key from their password.
  *
  * Enumeration resistance (C6): the response shape is identical for known
- * and unknown usernames. For unknown users we synthesize a deterministic
- * decoy vault from HMAC(AUTH_SECRET, username) so:
+ * and unknown usernames (including a plausible-looking public key). For
+ * unknown users we synthesize a deterministic decoy vault from
+ * HMAC(AUTH_SECRET, username) so:
  *
  *   - Probing the same username twice returns the same blob (a rotating
  *     blob would itself signal "fake").
@@ -288,7 +289,7 @@ export async function getVaultAction(username: string) {
 function decoyVault(username: string): {
     encryptedVault: string;
     vaultSalt: string;
-    publicKey: null;
+    publicKey: string;
 } {
     const secret = process.env.AUTH_SECRET || 'uunn-decoy-fallback-secret';
     const seed = crypto.createHmac('sha256', secret).update(`vault:${username}`).digest();
@@ -314,7 +315,32 @@ function decoyVault(username: string): {
     const encryptedVault = Buffer.from(envelope, 'utf-8').toString('base64');
     const vaultSalt = seed.subarray(12, 28).toString('base64');
 
-    return { encryptedVault, vaultSalt, publicKey: null };
+    return { encryptedVault, vaultSalt, publicKey: decoyPublicKey(secret, username) };
+}
+
+/**
+ * A fake RSA-2048 public key (JWK, serialized the way the client stores real
+ * ones) that is stable per username. A real vault response carries the user's
+ * public key, so a decoy that returned `null` there told an attacker exactly
+ * which usernames were fake. The modulus is just HMAC output shaped like one
+ * (top bit set, odd); it is never used for anything — the client only keeps
+ * the key after the vault decrypts, and a decoy vault never does.
+ */
+function decoyPublicKey(secret: string, username: string): string {
+    const n = Buffer.concat(
+        Array.from({ length: 8 }, (_, i) =>
+            crypto.createHmac('sha256', secret).update(`vault-pk:${i}:${username}`).digest()),
+    );
+    n[0] |= 0x80;
+    n[n.length - 1] |= 0x01;
+    return JSON.stringify({
+        alg: 'RSA-OAEP-256',
+        e: 'AQAB',
+        ext: true,
+        key_ops: ['encrypt'],
+        kty: 'RSA',
+        n: n.toString('base64url'),
+    });
 }
 
 /**

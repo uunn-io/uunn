@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/nextjs";
+import { scrubSentryEvent } from "@/lib/sentry-scrub";
 
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
@@ -8,26 +9,8 @@ Sentry.init({
 
   sampleRate: 1.0,
 
-  // Server-side PII scrub — stricter than client because server errors
-  // often wrap raw Supabase row data or request payloads.
-  beforeSend(event) {
-    if (event.user) {
-      delete event.user.ip_address;
-      delete event.user.email;
-      delete event.user.username;
-    }
-    if (event.request) {
-      delete event.request.data;
-      delete event.request.cookies;
-      delete event.request.query_string;
-      if (event.request.headers) {
-        delete event.request.headers.cookie;
-        delete event.request.headers.authorization;
-      }
-    }
-    delete event.breadcrumbs;
-    delete event.extra;
-    delete event.contexts?.state;
-    return event;
-  },
+  // Server-side PII scrub — server errors often wrap raw Supabase row data or
+  // request payloads, and request URLs can contain invite codes. See
+  // src/lib/sentry-scrub.ts.
+  beforeSend: scrubSentryEvent,
 });

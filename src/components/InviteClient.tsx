@@ -9,6 +9,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Loader2, CheckCircle2, XCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useErrorText } from "@/i18n/use-error-text";
+import { STORAGE_KEYS } from "@/lib/constants";
 
 export default function InviteClient({ inviteId, unionName }: { inviteId: string, unionName: string }) {
     const t = useTranslations('inviteClient');
@@ -19,21 +20,32 @@ export default function InviteClient({ inviteId, unionName }: { inviteId: string
     const { user, loading } = useAuth();
     const router = useRouter();
 
+    const stashKey = `${STORAGE_KEYS.INVITE_KEY_PREFIX}${inviteId}`;
+
     useEffect(() => {
-        // 1. Extract Private Key from Hash
+        // 1. Extract the invite's private key. It normally arrives in the URL
+        //    fragment, which the browser never sends to the server. If the
+        //    recipient had to log in or sign up first, the fragment is gone by
+        //    the time they come back, so fall back to the copy stashed in
+        //    sessionStorage by handleJoin below.
         if (typeof window !== 'undefined') {
             const hash = window.location.hash.substring(1); // Remove '#'
-            if (!hash) {
-                // Reads window.location.hash, so it can only run after mount.
-                // eslint-disable-next-line react-hooks/set-state-in-effect
-                setStatus('error');
-                setErrorMsg(t("missingKey"));
-                return;
-            }
             try {
-                // URL fragment is Base64(JSON(JWK)); decode and validate as JSON,
-                // then hand the raw JSON string to joinSecureInvite below.
-                const decoded = atob(hash);
+                let decoded: string | null = null;
+                if (hash) {
+                    // URL fragment is Base64(JSON(JWK)); decode and validate as
+                    // JSON, then hand the raw JSON string to joinSecureInvite.
+                    decoded = atob(hash);
+                } else {
+                    decoded = sessionStorage.getItem(stashKey);
+                }
+                if (!decoded) {
+                    // Reads window.location.hash, so it can only run after mount.
+                    // eslint-disable-next-line react-hooks/set-state-in-effect
+                    setStatus('error');
+                    setErrorMsg(t("missingKey"));
+                    return;
+                }
                 JSON.parse(decoded);
                 setPrivateKeyStr(decoded);
                 setStatus('validating');
@@ -42,21 +54,26 @@ export default function InviteClient({ inviteId, unionName }: { inviteId: string
                 setErrorMsg(t("corrupted"));
             }
         }
-    }, [t]);
+    }, [t, stashKey]);
 
     const handleJoin = async () => {
         if (!user) {
-            // Redirect to login with return URL
-            // Encoded return URL must include the HASH because server ignores hash.
-            // Client-side redirect works.
-            const returnUrl = encodeURIComponent(`/invite/${inviteId}#${btoa(privateKeyStr)}`);
-            router.push(`/login?redirectTo=${returnUrl}`); // Login page needs to handle redirectTo
+            // Send them to log in / sign up, then back here. The key must NOT
+            // go into the redirect URL: `encodeURIComponent` would turn the
+            // `#` into `%23`, making the key part of the /login query string —
+            // which IS sent to the server (and its logs). Keep it in
+            // sessionStorage instead; it stays in this tab and is cleared once
+            // the invite is used.
+            sessionStorage.setItem(stashKey, privateKeyStr);
+            const returnUrl = encodeURIComponent(`/invite/${inviteId}`);
+            router.push(`/login?redirectTo=${returnUrl}`);
             return;
         }
 
         setStatus('joining');
         try {
             await joinSecureInvite(inviteId, privateKeyStr);
+            sessionStorage.removeItem(stashKey);
             setStatus('success');
             setTimeout(() => {
                 router.push('/dashboard');

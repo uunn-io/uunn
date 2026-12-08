@@ -706,9 +706,16 @@ export async function updateUnionSettingsAction(unionId: string, settings: { loc
         return { error: "Not authorized" };
     }
 
+    // Write the validated copy, not the caller's object. The schema strips
+    // unknown keys, but the raw `settings` still has them — passing it straight
+    // to .update() would let an admin overwrite any Unions column (creator_id,
+    // invite_code, invite_key_blob, ...) with the service-role client.
+    const changes = v.data.settings;
+    if (Object.keys(changes).length === 0) return { success: true };
+
     const { error } = await supabaseAdmin
         .from('Unions')
-        .update(settings)
+        .update(changes)
         .eq('id', unionId);
 
     if (error) return { error: "Failed to update settings" };

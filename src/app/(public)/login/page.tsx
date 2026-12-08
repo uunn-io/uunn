@@ -15,6 +15,7 @@ import {
     recoveryMnemonicDigest,
 } from '@/lib/crypto';
 import { STORAGE_KEYS } from '@/lib/constants';
+import { safeRedirectPath } from '@/lib/safe-redirect';
 import { setPrivateKey as cachePrivateKey } from '@/lib/key-store';
 import { suggestPassword } from '@/lib/password-suggest';
 import { RecoveryKeyPanel } from '@/components/RecoveryKeyPanel';
@@ -51,14 +52,9 @@ function LoginForm() {
     const router = useRouter();
     const [isRegistering, setIsRegistering] = useState(searchParams.get('signup') === '1');
 
-    // Only honor same-origin relative paths to prevent open-redirect.
-    // Must start with "/", but not "//..." (protocol-relative) or "/\\..." (some
-    // browsers treat backslashes as slashes when resolving).
-    const rawRedirect = searchParams.get('redirectTo');
-    const redirectTo =
-        rawRedirect && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') && !rawRedirect.startsWith('/\\')
-            ? rawRedirect
-            : '/dashboard';
+    // Only honor same-origin relative paths to prevent open-redirect
+    // (see safeRedirectPath for what that rules out).
+    const redirectTo = safeRedirectPath(searchParams.get('redirectTo'));
     const [publicKey, setPublicKey] = useState('');
     const [privateKeyJwk, setPrivateKeyJwk] = useState<JsonWebKey | null>(null);
     const [username, setUsername] = useState('');
