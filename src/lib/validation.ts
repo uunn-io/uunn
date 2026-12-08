@@ -33,6 +33,13 @@ export const allianceMessageContent = z.object({
     id: uuid.optional(),
 });
 
+// Wrapped alliance keys, one per recipient. Capped so a single call can't be
+// used to push an unbounded batch through the upsert.
+export const allianceKeysInput = z.array(z.object({
+    userId: uuid,
+    encryptedSharedKey: encryptedPayload.min(1),
+})).min(1).max(1000);
+
 export const createVoteInput = z.object({
     unionId: uuid,
     title: title,

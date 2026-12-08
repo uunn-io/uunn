@@ -191,6 +191,7 @@
     "backHome": "Volver al inicio"
   },
   "errors": {
+    "a_union_cannot_ally_with_itself": "Un sindicato no puede aliarse consigo mismo",
     "alliance_key_not_found": "No se encontró la clave de la alianza",
     "alliance_not_found": "No se encontró la alianza",
     "alliance_request_not_found": "No se encontró la solicitud de alianza",

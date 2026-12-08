@@ -3,34 +3,75 @@
 import { supabaseAdmin } from '@/lib/supabase';
 import { auth } from '@/auth';
 import { rateLimit } from '@/lib/rate-limit';
-import { validate, allianceMessageContent } from '@/lib/validation';
+import { validate, uuid, allianceMessageContent, allianceKeysInput } from '@/lib/validation';
 import { RATE_LIMITS } from '@/lib/constants';
 import { logError } from '@/lib/log';
 import { rowsOf } from '@/lib/db-rows';
 
 // --- Authorization Helpers ---
+//
+// An alliance only grants anything once BOTH unions have agreed to it
+// (status = 'active'). A pending row is just one admin's unilateral proposal,
+// so it must never expose the other union's roster, accept key distribution,
+// or open a message channel.
 
-async function verifyAllianceMember(allianceId: string, userId: string): Promise<boolean> {
-    // User must have an alliance key to be considered a member
+type AllianceSides = { union_a_id: string; union_b_id: string };
+
+/** The two unions of an alliance — but only if it exists and is active. */
+async function getActiveAlliance(allianceId: string): Promise<AllianceSides | null> {
+    if ('error' in validate(uuid, allianceId)) return null;
     const { data } = await supabaseAdmin
-        .from('AllianceKeys')
-        .select('user_id')
-        .eq('alliance_id', allianceId)
-        .eq('user_id', userId)
-        .single();
-    return !!data;
-}
-
-async function verifyAllianceAdmin(allianceId: string, userId: string): Promise<boolean> {
-    // Get both union IDs from the alliance
-    const { data: alliance } = await supabaseAdmin
         .from('UnionAlliances')
         .select('union_a_id, union_b_id')
         .eq('id', allianceId)
-        .single();
-    if (!alliance) return false;
+        .eq('status', 'active')
+        .maybeSingle();
+    return data ?? null;
+}
 
-    // Check if user is admin of either union
+/**
+ * The caller's wrapped alliance key, or null if they may not use this
+ * alliance. Requires all of: the alliance is active, the caller still belongs
+ * to one of the two allied unions, and they hold an AllianceKeys row. Checking
+ * current union membership (not just the key row) means that removing someone
+ * from their union cuts them off from the alliance channel immediately, even
+ * if their key row is still around.
+ */
+async function getAllianceKeyIfMember(allianceId: string, userId: string): Promise<string | null> {
+    const alliance = await getActiveAlliance(allianceId);
+    if (!alliance) return null;
+
+    const [{ data: key }, { data: memberships }] = await Promise.all([
+        supabaseAdmin
+            .from('AllianceKeys')
+            .select('encrypted_shared_key')
+            .eq('alliance_id', allianceId)
+            .eq('user_id', userId)
+            .maybeSingle(),
+        supabaseAdmin
+            .from('Memberships')
+            .select('union_id')
+            .eq('user_id', userId)
+            .in('union_id', [alliance.union_a_id, alliance.union_b_id])
+            .limit(1),
+    ]);
+
+    if (!key || !memberships || memberships.length === 0) return null;
+    return key.encrypted_shared_key;
+}
+
+async function verifyAllianceMember(allianceId: string, userId: string): Promise<boolean> {
+    return (await getAllianceKeyIfMember(allianceId, userId)) !== null;
+}
+
+/**
+ * If the alliance is active and the user is an admin of either allied union,
+ * return the two union IDs; otherwise null.
+ */
+async function getAllianceIfAdmin(allianceId: string, userId: string): Promise<AllianceSides | null> {
+    const alliance = await getActiveAlliance(allianceId);
+    if (!alliance) return null;
+
     const { data } = await supabaseAdmin
         .from('Memberships')
         .select('role')
@@ -38,7 +79,7 @@ async function verifyAllianceAdmin(allianceId: string, userId: string): Promise<
         .in('union_id', [alliance.union_a_id, alliance.union_b_id])
         .eq('role', 'admin')
         .limit(1);
-    return !!data && data.length > 0;
+    return data && data.length > 0 ? alliance : null;
 }
 
 // --- Alliance Keys ---
@@ -50,21 +91,17 @@ export async function setAllianceKeysAction(
     const session = await auth();
     if (!session?.user?.id) return { error: "Not authenticated" };
 
-    // Only an admin of one of the allied unions can distribute keys
-    if (!await verifyAllianceAdmin(allianceId, session.user.id)) {
-        return { error: "Not authorized — alliance admin only" };
-    }
+    // Only an admin of one of the allied unions can distribute keys, and only
+    // once the alliance has actually been accepted.
+    const alliance = await getAllianceIfAdmin(allianceId, session.user.id);
+    if (!alliance) return { error: "Not authorized — alliance admin only" };
+
+    const keysV = allianceKeysInput.safeParse(keys);
+    if (!keysV.success) return { error: "Invalid input" };
 
     // Every recipient must actually belong to one of the two allied unions —
     // otherwise an admin of one union could grant an outsider access to the
     // other union's private alliance channel.
-    const { data: alliance } = await supabaseAdmin
-        .from('UnionAlliances')
-        .select('union_a_id, union_b_id')
-        .eq('id', allianceId)
-        .single();
-    if (!alliance) return { error: "Alliance not found" };
-
     const { data: members } = await supabaseAdmin
         .from('Memberships')
         .select('user_id')
@@ -97,15 +134,9 @@ export async function getMyAllianceKeyAction(allianceId: string) {
     const session = await auth();
     if (!session?.user?.id) return { error: "Not authenticated" };
 
-    const { data, error } = await supabaseAdmin
-        .from('AllianceKeys')
-        .select('encrypted_shared_key')
-        .eq('alliance_id', allianceId)
-        .eq('user_id', session.user.id)
-        .single();
-
-    if (error || !data) return { error: "Alliance key not found" };
-    return { encryptedSharedKey: data.encrypted_shared_key };
+    const encryptedSharedKey = await getAllianceKeyIfMember(allianceId, session.user.id);
+    if (!encryptedSharedKey) return { error: "Alliance key not found" };
+    return { encryptedSharedKey };
 }
 
 // --- Alliance Members (for key distribution) ---
@@ -114,19 +145,12 @@ export async function getAllianceMembersAction(allianceId: string) {
     const session = await auth();
     if (!session?.user?.id) return { error: "Not authenticated" };
 
-    // Only admins of allied unions can fetch member lists (for key distribution)
-    if (!await verifyAllianceAdmin(allianceId, session.user.id)) {
-        return { error: "Not authorized — alliance admin only" };
-    }
-
-    // Get both union IDs from the alliance
-    const { data: alliance, error: allianceError } = await supabaseAdmin
-        .from('UnionAlliances')
-        .select('union_a_id, union_b_id')
-        .eq('id', allianceId)
-        .single();
-
-    if (allianceError || !alliance) return { error: "Alliance not found" };
+    // Only admins of allied unions can fetch member lists (for key distribution),
+    // and only after the alliance is active. Without the status check, any user
+    // could create a union, propose an alliance to any other union's ID, and
+    // read that union's full roster before its admins had a say.
+    const alliance = await getAllianceIfAdmin(allianceId, session.user.id);
+    if (!alliance) return { error: "Not authorized — alliance admin only" };
 
     // Get all members of both unions with their public keys
     const { data: members, error: membersError } = await supabaseAdmin
@@ -260,6 +284,14 @@ export async function getMyAlliancesAction() {
 
     if (keysError || !keys) return [];
 
+    // A key row alone isn't enough: the user must still belong to one of the
+    // two allied unions (see getAllianceKeyIfMember).
+    const { data: memberships } = await supabaseAdmin
+        .from('Memberships')
+        .select('union_id')
+        .eq('user_id', session.user.id);
+    const myUnionIds = new Set(rowsOf<{ union_id: string }>(memberships).map((m) => m.union_id));
+
     type KeyRow = {
         alliance_id: string;
         encrypted_shared_key: string;
@@ -267,6 +299,7 @@ export async function getMyAlliancesAction() {
     };
     return rowsOf<KeyRow>(keys)
         .filter((k) => k.alliance?.status === 'active')
+        .filter((k) => myUnionIds.has(k.alliance!.union_a.id) || myUnionIds.has(k.alliance!.union_b.id))
         .map((k) => ({
             allianceId: k.alliance_id,
             encryptedSharedKey: k.encrypted_shared_key,

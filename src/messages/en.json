@@ -191,6 +191,7 @@
     "backHome": "Back to Home"
   },
   "errors": {
+    "a_union_cannot_ally_with_itself": "A union cannot ally with itself",
     "alliance_key_not_found": "Alliance key not found",
     "alliance_not_found": "Alliance not found",
     "alliance_request_not_found": "Alliance request not found",

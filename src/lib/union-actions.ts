@@ -715,9 +715,61 @@ export async function updateUnionSettingsAction(unionId: string, settings: { loc
     return { success: true };
 }
 
+/**
+ * After a member leaves `unionId`, drop their alliance-channel keys for every
+ * alliance that union is part of — unless they still belong to the OTHER
+ * allied union, in which case they keep legitimate access through it.
+ *
+ * Alliance access is keyed by AllianceKeys rows, which have no link to
+ * Memberships, so removing a membership alone used to leave the person able
+ * to read and post in every alliance channel. Reads and writes now also check
+ * current membership (see alliance-actions.ts), so this cleanup is
+ * defense-in-depth and keeps the table tidy; a failure here is logged but
+ * doesn't undo the removal.
+ *
+ * Not exported on purpose: this is a 'use server' file, so every export would
+ * become a client-callable endpoint.
+ */
+async function revokeAllianceAccess(unionId: string, userId: string): Promise<void> {
+    const { data, error } = await supabaseAdmin
+        .from('UnionAlliances')
+        .select('id, union_a_id, union_b_id')
+        .or(`union_a_id.eq.${unionId},union_b_id.eq.${unionId}`);
+    if (error) {
+        logError('revokeAllianceAccess: alliance lookup failed', error);
+        return;
+    }
+
+    const alliances = rowsOf<{ id: string; union_a_id: string; union_b_id: string }>(data)
+        .map((a) => ({ id: a.id, otherUnionId: a.union_a_id === unionId ? a.union_b_id : a.union_a_id }));
+    if (alliances.length === 0) return;
+
+    const { data: stillIn } = await supabaseAdmin
+        .from('Memberships')
+        .select('union_id')
+        .eq('user_id', userId)
+        .in('union_id', alliances.map((a) => a.otherUnionId));
+    const keepAccess = new Set(rowsOf<{ union_id: string }>(stillIn).map((m) => m.union_id));
+
+    const revokeIds = alliances.filter((a) => !keepAccess.has(a.otherUnionId)).map((a) => a.id);
+    if (revokeIds.length === 0) return;
+
+    const { error: deleteError } = await supabaseAdmin
+        .from('AllianceKeys')
+        .delete()
+        .eq('user_id', userId)
+        .in('alliance_id', revokeIds);
+    if (deleteError) logError('revokeAllianceAccess: key delete failed', deleteError);
+}
+
 export async function deleteMemberAction(unionId: string, memberId: string) {
     const session = await auth();
     if (!session?.user?.id) return { error: "Not authenticated" };
+
+    const unionV = validate(uuid, unionId);
+    if ('error' in unionV) return { error: unionV.error };
+    const memberV = validate(uuid, memberId);
+    if ('error' in memberV) return { error: memberV.error };
 
     // Verify caller is admin of this union
     if (!await verifyAdmin(unionId, session.user.id)) {
@@ -742,6 +794,8 @@ export async function deleteMemberAction(unionId: string, memberId: string) {
         .eq('user_id', memberId);
 
     if (error) return { error: "Failed to remove member" };
+
+    await revokeAllianceAccess(unionId, memberId);
 
     await recordActivity({
         unionId,
@@ -842,6 +896,12 @@ export async function requestAllianceAction(fromUnionId: string, toUnionId: stri
     const session = await auth();
     if (!session?.user?.id) return { error: "Not authenticated" };
 
+    const fromV = validate(uuid, fromUnionId);
+    if ('error' in fromV) return { error: fromV.error };
+    const toV = validate(uuid, toUnionId);
+    if ('error' in toV) return { error: toV.error };
+    if (fromUnionId === toUnionId) return { error: "A union cannot ally with itself" };
+
     // Verify caller is admin of the initiating union
     if (!await verifyAdmin(fromUnionId, session.user.id)) {
         return { error: "Not authorized — admin only" };
@@ -850,6 +910,13 @@ export async function requestAllianceAction(fromUnionId: string, toUnionId: stri
     // Rate limit: 5 alliance requests per user per hour
     const { allowed } = rateLimit(`alliance:${session.user.id}`, RATE_LIMITS.ALLIANCE_REQUESTS.max, RATE_LIMITS.ALLIANCE_REQUESTS.windowMs);
     if (!allowed) return { error: "Too many alliance requests. Please try again later." };
+
+    const { data: target } = await supabaseAdmin
+        .from('Unions')
+        .select('id')
+        .eq('id', toUnionId)
+        .maybeSingle();
+    if (!target) return { error: "Union not found" };
 
     const { error } = await supabaseAdmin
         .from('UnionAlliances')
@@ -903,13 +970,21 @@ export async function respondToAllianceRequestAction(requestId: string, accept: 
     const session = await auth();
     if (!session?.user?.id) return { error: "Not authenticated" };
 
+    const idV = validate(uuid, requestId);
+    if ('error' in idV) return { error: idV.error };
+
     // 1. Get alliance details to verify authorization
     const { data: alliance } = await supabaseAdmin
         .from('UnionAlliances')
-        .select('union_a_id, union_b_id, initiated_by_union_id')
+        .select('union_a_id, union_b_id, initiated_by_union_id, status')
         .eq('id', requestId)
         .single();
     if (!alliance) return { error: "Alliance request not found" };
+
+    // Only a pending proposal can be answered. Without this, "rejecting" an
+    // already-active alliance would delete it (and its channel) from here, and
+    // re-"accepting" it would write duplicate activity entries.
+    if (alliance.status !== 'pending') return { error: "Request already processed" };
 
     // 2. Determine which union is the responder (the one that didn't initiate)
     const responderUnionId = alliance.initiated_by_union_id === alliance.union_a_id
