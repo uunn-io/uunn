@@ -1,4 +1,5 @@
-'use server';
+// Deliberately NOT a 'use server' file: that would let a browser call these directly, and ask whether any
+// person belongs to any union without signing in. They are helpers for actions that have already checked the session.
 
 import { supabaseAdmin } from '@/lib/supabase';
 

@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 /**
  * Regression tests for three smaller server-action fixes:
@@ -194,3 +196,14 @@ describe('getVaultAction', () => {
         expect(await getVaultAction()).toBeNull();
     });
 });
+
+describe('membership helpers', () => {
+    it('are not server actions: a browser cannot ask who belongs to a union', () => {
+        const source = readFileSync(join(process.cwd(), 'src/lib/auth-helpers.ts'), 'utf8');
+        // The directive only counts when it is the first statement, comments aside.
+        const firstStatement = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '').trim();
+        expect(firstStatement.startsWith("'use server'") || firstStatement.startsWith('"use server"')).toBe(false);
+        expect(source).not.toMatch(/^\s*['"]use server['"]/m);
+    });
+});
+
