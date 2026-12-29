@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
     title: "Secure Invite",
-    description: "You've been invited to join a union on uunn. Accept your invitation to start organizing securely.",
+    description: "You've been invited to join a union on uunn. Accept your invitation to start organizing.",
     robots: { index: false },
 };
 

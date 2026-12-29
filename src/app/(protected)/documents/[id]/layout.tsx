@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Document Editor",
-    description: "Edit your encrypted union document. Only your union members can read its contents.",
+    description: "Edit your encrypted union document.",
 };
 
 export default function DocumentLayout({ children }: { children: React.ReactNode }) {

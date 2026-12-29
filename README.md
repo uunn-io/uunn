@@ -1,6 +1,6 @@
 # uunn
 
-Secure, end-to-end encrypted platform for worker organizing and coordination.
+Encrypted platform for worker organizing and coordination.
 
 ## Features
 
@@ -15,10 +15,10 @@ Secure, end-to-end encrypted platform for worker organizing and coordination.
 
 ## Security Model
 
-- **RSA-OAEP (2048-bit)** for key exchange -- each user has a keypair; public key stored on server, private key in browser localStorage with encrypted vault backup.
+- **RSA-OAEP (2048-bit)** for key exchange -- each user has a keypair; public key stored on server, private key held in page memory, with an encrypted vault backup on the server.
 - **AES-GCM (256-bit)** for content encryption -- each union has a shared key, wrapped with each member's public key.
-- **PBKDF2 (100k iterations)** for vault protection -- private key backup encrypted with user's password.
-- **Zero plaintext on server** -- messages and documents are encrypted/decrypted exclusively on the client.
+- **PBKDF2 (600k iterations; older vaults 100k)** for vault protection -- private key backup encrypted with user's password.
+- **Ciphertext at rest** -- messages and documents are encrypted and decrypted on the client. The sign-in password does reach the server, and AI drafting sends its input to Google; see the Security page.
 
 ## Tech Stack
 

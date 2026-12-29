@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "Start a Union | A Free, Secure App | uunn",
-    "siteDescription": "A simple, secure way to create a union with anyone. E2E encrypted, open source, free for everyone. organize, vote, act, together."
+    "siteTitle": "Start a Union | A Free, Encrypted App | uunn",
+    "siteDescription": "A simple way to create a union with your coworkers. Encrypted, open source, and free. organize, vote, act, together."
   },
   "language": {
     "label": "Language"
@@ -16,9 +16,9 @@
   },
   "landing": {
     "meta": {
-      "title": "Start a Union | A Free, Secure App",
-      "ogTitle": "Start a Union | A Free, Secure App | uunn",
-      "description": "A simple, secure way to create a union with anyone. E2E encrypted, open source, free for everyone. organize, vote, act, together."
+      "title": "Start a Union | A Free, Encrypted App",
+      "ogTitle": "Start a Union | A Free, Encrypted App | uunn",
+      "description": "A simple way to create a union with your coworkers. Encrypted, open source, and free. organize, vote, act, together."
     },
     "nav": {
       "login": "Login",
@@ -26,15 +26,15 @@
     },
     "hero": {
       "tagline": "your union starts here",
-      "subtitle": "Encrypted organizing tools for you and your coworkers. Talk it out, take a vote, and formalize your union — without your employer watching.",
+      "subtitle": "Encrypted organizing tools for you and your coworkers. Talk it out, take a vote, and formalize your union — on your own terms.",
       "primaryCta": "Start Organizing",
       "secondaryCta": "See How It Works"
     },
     "features": {
       "privateTitle": "Private by Design",
-      "privateBody": "Messages are encrypted on your device before they leave it. No email, no phone number, no real name — ever.",
+      "privateBody": "Messages are encrypted on your device before they are sent. No email, phone number, or real name required.",
       "decideTitle": "Decide Together",
-      "decideBody": "Run secure votes and polls, track commitments, and know where your coworkers stand before you act.",
+      "decideBody": "Run votes and polls, track commitments, and know where your coworkers stand before you act.",
       "actionTitle": "From Talk to Action",
       "actionBody": "Turn conversations into petitions, grievances, and demand letters with built-in drafting tools."
     },
@@ -43,35 +43,35 @@
       "step1Title": "Create a Union",
       "step1Body": "Pick a pseudonym and a password — that's the whole signup. Your union is live in seconds.",
       "step2Title": "Invite Coworkers",
-      "step2Body": "Share a secure invite link, in person or off-platform. Encryption keys are exchanged automatically.",
+      "step2Body": "Share an invite link, in person or off-platform. Encryption keys are exchanged automatically.",
       "step3Title": "Organize Together",
-      "step3Body": "Message privately, vote on what matters, draft your demands, and act as one."
+      "step3Body": "Talk it over, vote on what matters, draft your demands, and act as one."
     },
     "security": {
       "title": "Built for Security",
-      "body": "Organizing is legal. Retaliation still happens. uunn is built so there's nothing to leak: your messages and documents are encrypted on your device before they leave it, and we can't read them — so nobody can pressure us into handing them over.",
-      "point1": "End-to-end AES-256 encryption for every message and document",
-      "point2": "Zero-knowledge servers — we store ciphertext, not content",
-      "point3": "Open source, so you can verify it instead of trusting us",
+      "body": "Organizing is legal. Retaliation still happens. uunn encrypts your messages and documents on your device, and stores them only in encrypted form.",
+      "point1": "AES-256 encryption for messages and documents",
+      "point2": "The server stores messages and documents as ciphertext",
+      "point3": "Open source, so you can see how it works",
       "learnMore": "Learn about our security model"
     },
     "trust": {
-      "title": "Why Workers Trust uunn",
+      "title": "What You Can Expect",
       "noTrackingTitle": "No Tracking",
-      "noTrackingBody": "No analytics, no ad trackers, no data sold. We collect the bare minimum it takes to run the service.",
+      "noTrackingBody": "No analytics, no ad trackers, and we don't sell data.",
       "pseudonymousTitle": "Pseudonymous Accounts",
-      "pseudonymousBody": "A username and password is all it takes. Your real identity never enters the system, so it can never leave it.",
+      "pseudonymousBody": "Sign up with a username and password. We don't ask for your real name or phone number.",
       "freeTitle": "Free & Open Source",
-      "freeBody": "Free for every worker, forever. The code is public — anyone can inspect it and hold us to our word."
+      "freeBody": "Free for workers to use. The code is public, so anyone can inspect it."
     },
     "cta": {
       "title": "Ready to organize?",
-      "body": "Join workers everywhere building power in their workplaces. Free, encrypted, and built for you.",
+      "body": "Start organizing with your coworkers. Free, encrypted, and built for you.",
       "button": "Get Started — It's Free"
     },
     "contact": {
       "title": "Message <brand>uunn</brand>",
-      "body": "Questions, feedback, or something broken? Send us a note — anonymously, of course."
+      "body": "Questions, feedback, or something broken? Send us a note. You don't need to give your name."
     }
   },
   "contact": {
@@ -92,11 +92,11 @@
     "meta": {
       "title": "Log In",
       "ogTitle": "Log In | uunn",
-      "description": "Sign in to uunn to access your union. Encrypted, anonymous, and secure."
+      "description": "Sign in to uunn to access your union."
     },
     "titleSignup": "Create Account",
     "titleLogin": "Welcome Back",
-    "descriptionSignupLine1": "Enter a username and password to join anonymously.",
+    "descriptionSignupLine1": "Enter a username and password to join. No email needed.",
     "descriptionSignupLine2": "Avoid company devices and Wi-Fi when organizing.",
     "descriptionLogin": "Enter your credentials to access your union.",
     "username": "Username (Pseudonym)",
@@ -166,7 +166,7 @@
   "join": {
     "meta": {
       "title": "Join a Union",
-      "description": "Use your invite code to join a union on uunn. Secure, encrypted, and pseudonymous."
+      "description": "Use your invite code to join a union on uunn."
     },
     "lookingUp": "Looking up invite...",
     "invalidTitle": "Invalid Invite",
@@ -177,9 +177,9 @@
     "members": "Members",
     "location": "Location",
     "continue": "Continue",
-    "secureTitle": "Secure Connection",
-    "secure1": "End-to-End Encryption enabled",
-    "secure2": "Anonymous identity configured",
+    "secureTitle": "How Joining Works",
+    "secure1": "Content is encrypted on your device",
+    "secure2": "No email or real name needed",
     "secure3": "Pseudonymous membership",
     "joiningAs": "Joining as {name}.",
     "loginPrompt": "You'll be prompted to log in or create an account, then sent back here to finish joining.",
@@ -387,7 +387,7 @@
     "successTitle": "Joined Successfully!",
     "redirecting": "Redirecting you to {unionName}...",
     "joinTitle": "Join {unionName}",
-    "invited": "You have been invited to join this secure union.",
+    "invited": "You have been invited to join this union.",
     "joiningAs": "Joining as <strong>{name}</strong>",
     "mustLogin": "You must log in or create an account to join.",
     "accept": "Accept Invite & Join",
@@ -413,8 +413,8 @@
     "recentUpdates": "Recent updates",
     "viewDocs": "View Docs",
     "messages": "Messages",
-    "secureChat": "Secure Chat",
-    "e2e": "End-to-End Encrypted",
+    "secureChat": "Union Chat",
+    "e2e": "Encrypted",
     "openChat": "Open Chat",
     "recentDocsTitle": "Recent Documents",
     "recentDocsDescription": "Latest collaborative drafts and plans.",
@@ -477,13 +477,13 @@
     "cantDecrypt": "🔒 Couldn't decrypt — this message was sealed with a key your account doesn't have (likely from before the encryption key was rotated).",
     "noKey": "Encryption key not available. Try switching channels or refreshing.",
     "sendFailed": "Failed to send message",
-    "emptyTitle": "Secure Messaging",
-    "emptyBody": "Messages are end-to-end encrypted within a union. You need to join one first.",
+    "emptyTitle": "Messages",
+    "emptyBody": "Messages are encrypted within a union. You need to join one first.",
     "emptyButton": "Find or create a union",
     "title": "Messages",
     "channelAria": "Channel: {name}. Tap to switch.",
     "tapToSwitch": "Tap to switch · ",
-    "e2e": "End-to-end Encrypted",
+    "e2e": "Encrypted",
     "allianceTag": "- Alliance",
     "loading": "Loading...",
     "loadOlder": "Load older messages",
@@ -514,7 +514,7 @@
     "createDocument": "Create a Document",
     "cancel": "Cancel",
     "createPoll": "Create Poll",
-    "empty": "No votes yet. Any member of <strong>{name}</strong> can open a yes/no/abstain vote. Choices are encrypted in your browser — the server never sees how anyone voted.",
+    "empty": "No votes yet. Any member of <strong>{name}</strong> can open a yes/no/abstain vote. Choices are encrypted in your browser before they're saved.",
     "createFirst": "Create the first vote",
     "createdBy": "Created by {name}",
     "unknown": "Unknown",
@@ -625,7 +625,7 @@
     },
     "safety-grievance": {
       "label": "Workplace Safety Grievance",
-      "description": "Formal safety complaint with legal backing",
+      "description": "Formal safety complaint",
       "fields": {
         "hazard_description": {
           "label": "Describe the safety hazard",
@@ -696,7 +696,7 @@
     },
     "union-survey": {
       "label": "Union Interest Survey",
-      "description": "Anonymous survey to gauge interest",
+      "description": "Survey to gauge interest",
       "fields": {
         "survey_purpose": {
           "label": "Purpose of the survey",
@@ -707,8 +707,8 @@
           "placeholder": "One question per line"
         },
         "anonymity_note": {
-          "label": "Anonymity guarantee statement",
-          "placeholder": "e.g. All responses are anonymous and encrypted"
+          "label": "Note on how answers are kept",
+          "placeholder": "e.g. Only the organizing committee will see individual answers"
         },
         "response_deadline": {
           "label": "Response deadline",
@@ -716,7 +716,7 @@
         }
       },
       "md": {
-        "anonymityDefault": "All responses are anonymous and encrypted.",
+        "anonymityDefault": "Ask your organizer how answers will be used before you respond.",
         "purpose": "Purpose",
         "questions": "Questions",
         "questionsFallback": "[Add survey questions]",
@@ -796,7 +796,7 @@
     },
     "strike-notice": {
       "label": "Strike Notice",
-      "description": "Formal strike announcement (includes legal disclaimer)",
+      "description": "Formal strike announcement (includes a legal note)",
       "fields": {
         "employer_name": {
           "label": "Employer name",
@@ -827,7 +827,7 @@
         "duration": "Expected Duration",
         "reasons": "Reasons for Strike Action",
         "prior": "Prior Negotiations",
-        "disclaimer": "**Legal Disclaimer:** This strike notice is issued in accordance with applicable labor laws. Workers have the right to engage in concerted activity under Section 7 of the National Labor Relations Act (NLRA). This notice is provided as a courtesy and does not constitute legal advice. Workers are encouraged to consult with a labor attorney regarding their specific rights and obligations. Employers are prohibited from retaliating against employees for exercising their protected rights under the NLRA."
+        "disclaimer": "**Legal note:** Section 7 of the National Labor Relations Act (NLRA) protects many forms of concerted activity, including some strikes, and that protection has limits. Employers are prohibited from retaliating against employees for exercising their protected rights under the NLRA. This notice is not legal advice."
       }
     },
     "union-alliance": {
@@ -868,7 +868,7 @@
   "documentsPage": {
     "selectUnion": "Select a union to view documents.",
     "title": "Documents",
-    "e2e": "End-to-end encrypted",
+    "e2e": "Encrypted",
     "newDocument": "New Document",
     "createTitle": "Create New Document",
     "documentTitle": "Document Title",
@@ -888,7 +888,7 @@
     "empty": "Document is empty",
     "formalized": "Document formalized by UnionAI",
     "formalizeFailed": "Failed to formalize document",
-    "e2e": "End-to-end encrypted",
+    "e2e": "Encrypted",
     "save": "Save",
     "placeholder": "# Start typing your markdown here..."
   },
@@ -943,7 +943,7 @@
     "colJoined": "Joined",
     "colActions": "Actions",
     "you": "(you)",
-    "fingerprintTitle": "Key fingerprint — verify out-of-band with this member to confirm no MITM.",
+    "fingerprintTitle": "Key fingerprint — compare it with this member in person or by phone to check you have their real key.",
     "roleAdmin": "admin",
     "roleMember": "member",
     "promoteTitle": "Promote {name} to admin",
@@ -1093,10 +1093,10 @@
       "contactHint": "Optional. How other union members can reach you.",
       "email": "Notification Email",
       "emailPlaceholder": "anon@anonaddy.me",
-      "emailHint": "Optional. Used only for account-event notifications. <strong>Not used for password recovery</strong> — your recovery key does that. Consider an anonymous email like Proton Mail or Apple Hide My Email.",
+      "emailHint": "Optional, and stored on your account. uunn does not currently send email. <strong>Not used for password recovery</strong> — your recovery key does that. Consider an anonymous email like Proton Mail or Apple Hide My Email.",
       "save": "Save Changes",
       "delete": "Delete Account",
-      "sure": "Are you sure? This is permanent.",
+      "sure": "Are you sure? This is permanent. Unions you created may be deleted for everyone in them.",
       "yesDelete": "Yes, delete",
       "cancel": "Cancel",
       "saved": "Profile saved!",
@@ -1154,34 +1154,34 @@
     "meta": {
       "title": "How to Start a Union | Free Encrypted Platform",
       "ogTitle": "How to Start a Union | Free Encrypted Platform | uunn",
-      "description": "Learn how to start a union, form a union, or join a union with uunn — the free, encrypted app for workplace organizing. No email required, fully anonymous."
+      "description": "Learn how to start a union, form a union, or join a union with uunn — the free, encrypted app for workplace organizing. No email or real name required."
     },
     "title": "How to Start a Union with uunn",
-    "lead": "uunn makes it simple and safe to form a union, join a union, or create a union at your workplace. Every message, vote, and document is end-to-end encrypted — your employer can never see what you're doing.",
+    "lead": "uunn gives you the tools to form a union, join one, or create one at your workplace. Messages, votes, and documents are encrypted on your device before they are sent.",
     "create": {
       "title": "How to Create a Union on uunn",
       "signup": {
         "title": "Sign Up with a Pseudonym",
-        "body": "Create an account with just a username and password. No email, no phone number, no real name required. Your identity stays private from day one."
+        "body": "Create an account with just a username and password. No email, phone number, or real name required."
       },
       "create": {
         "title": "Create Your Union",
-        "body": "Give your union a name and it's created instantly. Encryption keys are generated automatically in your browser — the server never sees them."
+        "body": "Give your union a name and it is created right away. Encryption keys are generated in your browser, and the server stores only locked copies."
       },
       "invite": {
         "title": "Invite Your Coworkers",
-        "body": "Share a secure invite link or code with trusted coworkers. When they join, encryption keys are exchanged automatically so everyone can communicate securely."
+        "body": "Share an invite link or code with coworkers you trust. When they join, encryption keys are exchanged automatically."
       },
       "organize": {
         "title": "Start Organizing",
-        "body": "Send encrypted messages, run democratic votes, draft documents together, and build alliances with other unions — all from one secure platform."
+        "body": "Send encrypted messages, run democratic votes, draft documents together, and build alliances with other unions — all in one place."
       },
       "cta": "Create a Union Now"
     },
     "join": {
       "title": "How to Join a Union on uunn",
-      "intro": "If a coworker has already started a union on uunn, joining is simple and secure.",
-      "p1": "Get an invite link or join code from a union member — share it in person for maximum security.",
+      "intro": "If a coworker has already started a union on uunn, joining is simple.",
+      "p1": "Get an invite link or join code from a union member — share it in person if you can.",
       "p2": "Create a pseudonymous account (or log in if you already have one).",
       "p3": "Enter the invite code or click the link. Your encryption keys are set up automatically.",
       "p4": "You're in — start messaging, voting, and organizing with your coworkers immediately."
@@ -1190,11 +1190,11 @@
       "title": "What You Can Do on uunn",
       "messaging": {
         "title": "Encrypted Messaging",
-        "body": "Send messages that only your union members can read. AES-256 encryption means not even uunn can see your conversations."
+        "body": "Messages are encrypted with AES-256 on your device, using a key shared by your union's members."
       },
       "voting": {
         "title": "Democratic Voting",
-        "body": "Run encrypted polls and votes on workplace decisions. Every member gets a voice, and results are transparent to the group."
+        "body": "Run polls and votes on workplace decisions. Choices and titles are encrypted, and results are visible to the group."
       },
       "drafting": {
         "title": "Document Drafting",
@@ -1206,12 +1206,12 @@
       }
     },
     "secure": {
-      "title": "Safe and Secure Organizing",
-      "body": "uunn was built from the ground up to protect workers who are forming a union. Every piece of content is encrypted on your device before it leaves your browser.",
-      "p1": "End-to-end encryption — the server only stores ciphertext",
+      "title": "Security and Privacy",
+      "body": "uunn was built to help protect workers who are forming a union. Messages, documents, and votes are encrypted in your browser before they are sent.",
+      "p1": "The server stores ciphertext for messages and documents",
       "p2": "Pseudonymous accounts — no email or real name required",
-      "p3": "Zero-knowledge architecture — we can't read your data even if compelled",
-      "p4": "Open source — anyone can audit the code",
+      "p3": "A copy of our database doesn't contain readable messages or documents",
+      "p4": "Open source — anyone can read the code",
       "link": "Read our full security model"
     },
     "faq": {
@@ -1222,19 +1222,19 @@
       },
       "employer": {
         "q": "Can my employer see my activity?",
-        "a": "No. All content on uunn is end-to-end encrypted. Your employer cannot see your messages, votes, or documents — and neither can we. For best security, use a personal device and network."
+        "a": "Messages, votes, and documents are stored encrypted, and uunn gives your employer no access to them. But a work computer, work phone, or company network can expose what you do, so use a personal device and a non-work network. And anyone you invite to your union can read what it shares."
       },
       "email": {
         "q": "Do I need an email to join?",
         "a": "No. You sign up with just a username and password. No email, phone number, or personal information is required."
       },
       "e2e": {
-        "q": "What is end-to-end encryption?",
-        "a": "End-to-end encryption means your messages are scrambled on your device before being sent, and can only be unscrambled by the intended recipients. No one in between — not uunn, not your ISP, not your employer — can read the content."
+        "q": "How does the encryption work?",
+        "a": "Your messages are scrambled on your device before they are sent, and members of your union hold the keys to unscramble them. We store the scrambled version. The Security page explains the limits."
       },
       "signal": {
         "q": "How is uunn different from Signal or WhatsApp?",
-        "a": "uunn is purpose-built for union organizing, not general messaging. It includes voting, document drafting, union alliances, and pseudonymous accounts — features that generic chat apps don't offer. And unlike WhatsApp, uunn is open source with no corporate ownership."
+        "a": "uunn is built for union organizing rather than general messaging. It includes voting, document drafting, union alliances, and pseudonymous accounts, and its code is open source."
       },
       "multiple": {
         "q": "Can I be in multiple unions?",
@@ -1243,7 +1243,7 @@
     },
     "cta": {
       "title": "Ready to form your union?",
-      "body": "Join workers everywhere who are using uunn to organize, coordinate, and build power — securely and anonymously.",
+      "body": "Use uunn to organize and coordinate with your coworkers.",
       "primary": "Get Started — It's Free",
       "secondary": "Learn About Your Rights"
     }
@@ -1252,19 +1252,19 @@
     "meta": {
       "title": "About uunn | Open Source Union Platform",
       "ogTitle": "About uunn | Open Source Union Platform | uunn",
-      "description": "uunn is an open-source, encrypted platform for workplace organizing. Learn how we protect workers with end-to-end encryption."
+      "description": "uunn is an open-source, encrypted platform for workplace organizing. Learn how it works and how it protects your content."
     },
     "title": "About uunn",
-    "lead": "uunn is an open-source, encrypted platform designed to help workers organize, coordinate, and build power in their workplaces — securely and anonymously.",
+    "lead": "uunn is an open-source, encrypted platform designed to help workers organize, coordinate, and build power in their workplaces.",
     "whatTitle": "What is uunn?",
-    "whatBody": "uunn is a free app that gives workers the tools to start and run a union. Create a group, invite coworkers with a secure link, and begin organizing — all protected by end-to-end encryption. uunn includes encrypted messaging, democratic voting, collaborative document drafting, and the ability to form alliances with other unions. No email required. No employer surveillance.",
+    "whatBody": "uunn is a free app that gives workers the tools to start and run a union. Create a group, invite coworkers with a link, and begin organizing, with content encrypted on your device. uunn includes encrypted messaging, democratic voting, collaborative document drafting, and the ability to form alliances with other unions. No email required.",
     "missionTitle": "Our Mission",
     "missionBody": "We believe that the right to organize is fundamental. However, modern surveillance and union-busting tactics have made it harder than ever for workers to connect. We are building the digital infrastructure for the next generation of the labor movement.",
     "principlesTitle": "Core Principles",
     "p1": "<strong>Workers First:</strong> Every feature is designed for the worker, not the employer.",
-    "p2": "<strong>Privacy by Default:</strong> We use end-to-end encryption so even we can't read your messages.",
+    "p2": "<strong>Privacy by Default:</strong> Messages are encrypted on your device before they reach us.",
     "p3": "<strong>Pseudonymity:</strong> You choose how you appear to others.",
-    "p4": "<strong>Open Source:</strong> Our code is public and auditable by anyone.",
+    "p4": "<strong>Open Source:</strong> Our code is public, and anyone can read it.",
     "whoTitle": "Who We Are",
     "whoBody": "We are a collective of engineers, organizers, and designers who believe technology should serve the many, not the few."
   },
@@ -1282,11 +1282,11 @@
     "howItWorksBody": "Encryption, invite links, and the basics of joining a union.",
     "troubleshooting": "Troubleshooting",
     "lostPasswordQ": "I lost my encryption password",
-    "lostPasswordA": "Unfortunately, because we use zero-knowledge encryption, we cannot recover your encryption password. You will need to reset your account keys, which will make old messages unreadable.",
+    "lostPasswordA": "We can't look up your password. If you saved your 24-word recovery key, use \"Forgot password?\" on the login page to set a new one. Without the recovery key, your account and old messages can't be recovered.",
     "expiredQ": "Invite code says \"Expired\"",
     "expiredA": "Invite codes expire for security reasons. Ask your organizer for a fresh code.",
     "stillNeedHelp": "Still need help?",
-    "supportTeam": "Our support team is here for you.",
+    "supportTeam": "Send us a message and we'll take a look.",
     "contact": "Contact Support"
   },
   "notFound": {
@@ -1298,64 +1298,64 @@
     "meta": {
       "title": "Privacy Policy",
       "ogTitle": "Privacy Policy | uunn",
-      "description": "uunn collects minimal data and encrypts everything end-to-end. Your messages, documents, and votes are never readable by us."
+      "description": "What uunn stores, what it encrypts, and which other services handle your data."
     },
     "title": "Privacy Policy",
-    "effective": "Effective April 7, 2026",
+    "effective": "Effective December 29, 2026",
     "store": {
       "title": "What We Store",
       "intro": "We practice data minimization. We only store what is needed to deliver the service.",
       "i1": "Your <strong>username</strong> and a <strong>bcrypt hash</strong> of your password (we never store plaintext passwords).",
-      "i2": "Your <strong>public key</strong>, and an encrypted vault containing your private key (we cannot decrypt the vault without your password).",
+      "i2": "Your <strong>public key</strong>, and an encrypted vault containing your private key (the vault is locked with your password).",
       "i3": "Union membership rows — i.e. which usernames belong to which unions — so the app can route messages to the right people.",
-      "i4": "Message, document, vote, and (most) title ciphertext, plus timestamps and sender IDs. The content itself is encrypted on your device with keys we never see."
+      "i4": "Message, document, vote, and (most) title ciphertext, plus timestamps and sender IDs. The content is encrypted on your device before it reaches us."
     },
     "dont": {
       "title": "What We Don't Have",
-      "i1": "<strong>Plaintext content:</strong> Messages, document bodies, vote choices, and (with rare exception) titles are end-to-end encrypted. We cannot read them.",
+      "i1": "<strong>Readable content:</strong> Messages, document bodies, vote choices, and (with rare exceptions) titles are stored encrypted. AI drafting is the exception: what you send to it is read by our server and by Google.",
       "i2": "<strong>Your real identity:</strong> We don't require legal names.",
-      "i3": "<strong>Your email:</strong> Not required to sign up. (You can optionally add one in Settings for notifications; that value is stored in our database.)",
+      "i3": "<strong>Your email:</strong> Not required to sign up. (You can optionally add one in Settings; it is stored in our database. uunn does not currently send email.)",
       "i4": "<strong>Tracking cookies or analytics:</strong> No third-party analytics scripts, no advertising trackers."
     },
     "ip": {
       "title": "IP Addresses",
-      "p1": "We do not persist visitor IP addresses to any log we control. However, we extract the client IP in-memory for a few seconds at a time to rate-limit sensitive operations (signup, login, password reset, recovery-vault lookups, and invite-link lookups). The values are kept in ephemeral cache that resets when the server process recycles; they are not written to disk.",
+      "p1": "Our code does not write visitor IP addresses to a log. It does use the client IP, held in memory, to rate-limit sensitive operations (signup, login, password reset, recovery-vault lookups, and invite-link lookups). These values reset when the server process recycles.",
       "p2": "Our hosting provider (Vercel) and our database provider (Supabase) may keep standard web-server access logs that include IP addresses. These logs are outside our direct control and subject to their respective privacy policies."
     },
     "local": {
       "title": "Local Storage & Cookies",
-      "intro": "uunn does not use tracking cookies. We use your browser's local storage and session storage solely for cryptographic purposes:",
-      "session": "<strong>Session Storage:</strong> Your private encryption key is stored temporarily and cleared when you close the browser or log out.",
+      "intro": "uunn does not use tracking cookies. It keeps a few items in your browser:",
+      "session": "<strong>Session Storage:</strong> Your public key, an invite key while you sign in to accept an invite, and whether you dismissed a reminder. Your private key is held in the page's memory, not in storage.",
       "auth": "<strong>Authentication:</strong> A session token is used to keep you logged in. No third-party cookies are involved.",
       "language": "<strong>Language:</strong> A small cookie remembers the language you chose. It contains only the language code and is not linked to your account."
     },
     "third": {
       "title": "Third-Party Services",
       "intro": "uunn uses the following third-party services to operate:",
-      "supabase": "<strong>Supabase:</strong> Database hosting. All sensitive content is encrypted before it reaches Supabase — they cannot read your messages or documents.",
-      "gemini": "<strong>Google Gemini:</strong> Optional AI-assisted document drafting. Used server-side only. No message content or personal data is sent to Google.",
+      "supabase": "<strong>Supabase:</strong> Database hosting. Message and document content is encrypted before it reaches Supabase.",
+      "gemini": "<strong>Google Gemini:</strong> Optional AI-assisted drafting and formalizing. When you use it, what you type into the drafting form (including your union's name), or the document you ask it to formalize, is sent to Google. Your messages are not.",
       "vercel": "<strong>Vercel:</strong> Application hosting. Standard web server logs may be generated by the hosting provider."
     },
     "retention": {
       "title": "Data Retention",
-      "body": "Your data is stored for as long as your account exists. When you delete your account, all associated data — including memberships, messages, and documents — is permanently removed from our servers. We do not retain backup copies of deleted accounts."
+      "body": "Your account data is kept for as long as your account exists. When you delete your account, your account record, memberships, and the messages you sent are deleted from our database. Unions you created may be deleted along with it, and other shared union material may remain. Our database provider may keep backups for a period."
     },
     "rights": {
       "title": "Your Rights",
-      "intro": "You have full control over your data.",
+      "intro": "You can delete your account yourself.",
       "deleteTitle": "Delete Account",
-      "deleteBody": "Permanently remove all your data from our servers. You can delete your account at any time from your <link>Profile Settings</link>."
+      "deleteBody": "Delete your account from your <link>Profile Settings</link>. See Data Retention above for what is removed."
     }
   },
   "security": {
     "meta": {
       "title": "Security Model",
       "ogTitle": "Security Model | uunn",
-      "description": "uunn uses AES-256 and RSA-2048 encryption to protect all union data. Zero-knowledge architecture means we can never read your content."
+      "description": "How uunn encrypts union data with AES-256 and RSA-2048, what the server can see, and the limits of that protection."
     },
     "title": "Security Model",
     "e2e": {
-      "title": "End-to-End Encryption",
+      "title": "Encryption on Your Device",
       "p1": "uunn encrypts message content, document content and titles, vote choices, vote titles, and vote descriptions on your device using the Web Crypto API before they leave your browser. The server only stores ciphertext for these fields.",
       "p2": "<strong>What the server can see (metadata):</strong> union names, usernames, who belongs to which union, when messages and documents were created, and which user created or sent them. Encrypted titles for votes and documents are usually present; in older records or rare client failures, a plaintext title may have been stored as a fallback — we're tightening this so encryption is required going forward. AI document drafting, when used, sends the prompt content to Google Gemini."
     },
@@ -1363,7 +1363,7 @@
       "title": "How It Works",
       "rsa": {
         "title": "Key Exchange — RSA-OAEP (2048-bit)",
-        "body": "Each user generates an RSA key pair in their browser. The public key is stored on the server; the private key never leaves your device. When you join a union, the union's shared key is encrypted with your public key so only you can unlock it."
+        "body": "Each user generates an RSA key pair in their browser. The public key is stored on the server; the private key is sent to the server only inside the encrypted vault. When you join a union, the union's shared key is encrypted with your public key, so opening it takes your private key."
       },
       "aes": {
         "title": "Content Encryption — AES-GCM (256-bit)",
@@ -1375,34 +1375,34 @@
       }
     },
     "zk": {
-      "title": "Zero-Knowledge Architecture",
-      "intro": "uunn is designed so that the server never has access to plaintext content. Even if the database is compromised or subpoenaed, message content remains encrypted and unreadable.",
-      "p1": "All encryption and decryption happens client-side in your browser.",
-      "p2": "Private keys are stored in session storage and cleared on logout.",
+      "title": "What the Server Stores",
+      "intro": "Message and document content is encrypted before it is stored, so a copy of the database holds ciphertext for them rather than readable text. Your key vault is only as strong as your password, so choose a long one.",
+      "p1": "Your content is encrypted and decrypted in your browser (except for AI drafting, below).",
+      "p2": "Your unlocked private key is held in the page's memory, not in browser storage. Reloading, closing the tab, or logging out clears it.",
       "p3": "Passwords are hashed with bcrypt before storage — we never store plaintext passwords.",
-      "p4": "No tracking cookies, no analytics scripts. Client IPs are extracted in-memory to rate-limit sensitive operations (signup, login, password reset, recovery and invite lookups) but are not written to any log we control.",
-      "p5": "We use Sentry for error monitoring. Before sending, error reports are scrubbed of usernames, emails, IPs, request bodies, breadcrumbs, and extras — Sentry receives stack traces and error types, nothing more."
+      "p4": "No tracking cookies, no analytics scripts. Client IPs are used in memory to rate-limit sensitive operations (signup, login, password reset, recovery and invite lookups); our code does not write them to a log.",
+      "p5": "The app includes Sentry error monitoring. Where it is switched on, usernames, emails, IPs, request bodies, breadcrumbs, and extras are stripped from reports before they are sent."
     },
     "threat": {
       "title": "Threat Model",
-      "intro": "We design our system assuming that the server could be compromised or subpoenaed. Even in these cases, your message content remains secure.",
-      "protectTitle": "What we protect against:",
-      "protect1": "Database leaks or breaches.",
-      "protect2": "Subpoenas for message content (we don't have it).",
+      "intro": "We design uunn so that a copy of our database alone does not reveal your messages or documents. That does not protect you against someone who controls our server: your password reaches it when you sign in, and it delivers the code your browser runs.",
+      "protectTitle": "What it helps with:",
+      "protect1": "A leaked or copied database: message and document content in it is encrypted.",
+      "protect2": "Requests for stored data: what we store of your messages is encrypted.",
       "protect3": "Passive network observers and on-path attackers on networks where you trust the certificate authorities (HSTS enforced, TLS required).",
       "limitTitle": "Limitations:",
       "limit1": "We cannot protect against a compromised device (e.g., keyloggers, screen capture).",
       "limit2": "<strong>Managed work devices and company networks.</strong> Many employers install a corporate root certificate on managed devices and route traffic through a TLS-inspecting proxy. In that setup, the proxy can intercept and even modify the JavaScript uunn ships to your browser — bypassing client-side encryption entirely. HSTS does not prevent this, because the proxy presents a certificate that chains to a root the device already trusts. <strong>Do not use a work device or a company network for organizing.</strong> Use a personal phone or laptop on cellular data or a non-work Wi-Fi.",
-      "limit3": "Metadata (who is in which union, message timestamps) is visible to the server, though not to external observers.",
+      "limit3": "Metadata (who is in which union, message timestamps) is visible to the server. Someone watching your network can also see that you are visiting uunn.",
       "limit4": "If you lose your password and your recovery key, your data cannot be recovered."
     },
     "ai": {
       "title": "AI Document Drafting",
-      "body": "uunn offers optional AI-powered document drafting and formalization features. When you use these features, the plaintext content you provide is sent to Google's Gemini API for processing. <strong>This is the only case where plaintext content leaves your browser.</strong> These features are entirely opt-in — if you do not use them, your content remains fully encrypted end-to-end."
+      "body": "uunn offers optional AI-powered document drafting and formalization features. When you use these features, the plaintext content you provide is sent to Google's Gemini API for processing. <strong>That text leaves your browser unencrypted by uunn's keys.</strong> These features are optional: if you don't use them, nothing you write is sent to Google."
     },
     "open": {
       "title": "Open Source",
-      "body": "uunn is open source. You can inspect the cryptographic implementation, verify our claims, and audit the code yourself. We believe transparency is essential to trust."
+      "body": "uunn is open source. You can read the cryptographic code and check how it works. We believe transparency is essential to trust."
     },
     "best": {
       "title": "Best Practices",
