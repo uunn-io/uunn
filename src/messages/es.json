@@ -359,7 +359,7 @@
   },
   "unlock": {
     "title": "Desbloquea tu cuenta",
-    "description": "Ingresa tu contraseña para descifrar mensajes y documentos en este dispositivo. Tu contraseña nunca se envía al servidor: se queda en tu navegador para generar tus claves de cifrado.",
+    "description": "Ingresa tu contraseña para descifrar mensajes y documentos en este dispositivo. El desbloqueo ocurre aquí, en tu navegador.",
     "signedInAs": "Sesión iniciada como <strong>{username}</strong>",
     "password": "Contraseña",
     "unlock": "Desbloquear",
@@ -965,7 +965,7 @@
     "errorRespond": "Error al procesar la solicitud",
     "confirmPromote": "¿Ascender a {name} a administrador?",
     "nowAdmin": "{name} ahora es administrador.",
-    "confirmRemove": "¿Eliminar a {name} del sindicato? Esto renovará la clave de cifrado.",
+    "confirmRemove": "¿Eliminar a {name} del sindicato? Quienes se queden perderán el acceso a todos los mensajes, documentos y votaciones anteriores. Esto no se puede deshacer.",
     "removed": "{name} fue eliminado.",
     "removeFailed": "No se pudo eliminar al miembro",
     "codeCopied": "Código de invitación copiado al portapapeles",
@@ -1371,7 +1371,7 @@
       },
       "pbkdf2": {
         "title": "Copia de seguridad de la clave: PBKDF2-SHA-256 (600 000 iteraciones)",
-        "body": "Tu clave privada tiene una copia de seguridad en una bóveda cifrada, protegida por tu contraseña. La contraseña nunca se envía al servidor: se deriva una clave localmente con PBKDF2 y SHA-256 (600 000 iteraciones, según la guía de OWASP de 2023) y se usa para cifrar la bóveda. Las cuentas más antiguas usan una bóveda de 100 000 iteraciones y se actualizan automáticamente en el siguiente inicio de sesión."
+        "body": "Tu clave privada tiene una copia de seguridad en una bóveda cifrada, protegida por tu contraseña. Cuando inicias sesión, tu contraseña se envía al servidor por una conexión cifrada y se compara con un hash bcrypt. La clave que abre tu bóveda se deriva en tu navegador con PBKDF2 y SHA-256 (600 000 iteraciones, según la guía de OWASP de 2023) y se usa para cifrar la bóveda. Las cuentas más antiguas usan una bóveda de 100 000 iteraciones y se actualizan automáticamente la próxima vez que se desbloquean con la contraseña."
       }
     },
     "zk": {
@@ -1379,7 +1379,7 @@
       "intro": "uunn está diseñada para que el servidor nunca tenga acceso al contenido en texto plano. Aunque la base de datos se vea comprometida o sea requerida por un juez, el contenido de los mensajes sigue cifrado e ilegible.",
       "p1": "Todo el cifrado y descifrado ocurre en tu navegador.",
       "p2": "Las claves privadas se guardan en el almacenamiento de sesión y se borran al cerrar sesión.",
-      "p3": "Las contraseñas se procesan con bcrypt antes de guardarse; nunca vemos contraseñas en texto plano.",
+      "p3": "Las contraseñas se procesan con bcrypt antes de guardarse; nunca guardamos contraseñas en texto plano.",
       "p4": "Sin cookies de rastreo ni scripts de analíticas. Las IP de los clientes se extraen en memoria para limitar la frecuencia de las operaciones sensibles (registro, inicio de sesión, restablecimiento de contraseña, consultas de recuperación e invitaciones), pero no se escriben en ningún registro que controlemos.",
       "p5": "Usamos Sentry para monitorear errores. Antes de enviarse, los informes de error se limpian de nombres de usuario, correos, IP, cuerpos de solicitudes, rastros de navegación y datos extra: Sentry recibe trazas de pila y tipos de error, nada más."
     },

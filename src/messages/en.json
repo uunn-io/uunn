@@ -359,7 +359,7 @@
   },
   "unlock": {
     "title": "Unlock your account",
-    "description": "Enter your password to decrypt messages and documents on this device. Your password is never sent to the server — it stays in your browser to derive your encryption keys.",
+    "description": "Enter your password to decrypt messages and documents on this device. Unlocking happens here in your browser.",
     "signedInAs": "Signed in as <strong>{username}</strong>",
     "password": "Password",
     "unlock": "Unlock",
@@ -965,7 +965,7 @@
     "errorRespond": "Error processing request",
     "confirmPromote": "Promote {name} to admin?",
     "nowAdmin": "{name} is now an admin.",
-    "confirmRemove": "Remove {name} from the union? This will rotate the encryption key.",
+    "confirmRemove": "Remove {name} from the union? Everyone who stays will lose access to all earlier messages, documents and votes. This can't be undone.",
     "removed": "{name} has been removed.",
     "removeFailed": "Failed to remove member",
     "codeCopied": "Invite code copied to clipboard",
@@ -1371,7 +1371,7 @@
       },
       "pbkdf2": {
         "title": "Key Backup — PBKDF2-SHA-256 (600,000 iterations)",
-        "body": "Your private key is backed up in an encrypted vault protected by your password. The password is never sent to the server — a key is derived locally using PBKDF2 with SHA-256 (600,000 iterations, matching OWASP's 2023 guidance) and used to encrypt the vault. Older accounts use a 100,000-iteration vault and are upgraded automatically on next sign-in."
+        "body": "Your private key is backed up in an encrypted vault protected by your password. When you sign in, your password is sent to the server over an encrypted connection and checked against a bcrypt hash. The key that opens your vault is derived in your browser using PBKDF2 with SHA-256 (600,000 iterations, matching OWASP's 2023 guidance) and used to encrypt the vault. Older accounts use a 100,000-iteration vault and are upgraded automatically the next time they are unlocked with the password."
       }
     },
     "zk": {
@@ -1379,7 +1379,7 @@
       "intro": "uunn is designed so that the server never has access to plaintext content. Even if the database is compromised or subpoenaed, message content remains encrypted and unreadable.",
       "p1": "All encryption and decryption happens client-side in your browser.",
       "p2": "Private keys are stored in session storage and cleared on logout.",
-      "p3": "Passwords are hashed with bcrypt before storage — we never see plaintext passwords.",
+      "p3": "Passwords are hashed with bcrypt before storage — we never store plaintext passwords.",
       "p4": "No tracking cookies, no analytics scripts. Client IPs are extracted in-memory to rate-limit sensitive operations (signup, login, password reset, recovery and invite lookups) but are not written to any log we control.",
       "p5": "We use Sentry for error monitoring. Before sending, error reports are scrubbed of usernames, emails, IPs, request bodies, breadcrumbs, and extras — Sentry receives stack traces and error types, nothing more."
     },
