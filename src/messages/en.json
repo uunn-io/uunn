@@ -1096,7 +1096,7 @@
       "emailHint": "Optional, and stored on your account. uunn does not currently send email. <strong>Not used for password recovery</strong> — your recovery key does that. Consider an anonymous email like Proton Mail or Apple Hide My Email.",
       "save": "Save Changes",
       "delete": "Delete Account",
-      "sure": "Are you sure? This is permanent. Unions you created may be deleted for everyone in them.",
+      "sure": "Are you sure? This is permanent. Your unions stay for their other members, so if you're the only admin of one, promote someone else first.",
       "yesDelete": "Yes, delete",
       "cancel": "Cancel",
       "saved": "Profile saved!",
@@ -1338,7 +1338,7 @@
     },
     "retention": {
       "title": "Data Retention",
-      "body": "Your account data is kept for as long as your account exists. When you delete your account, your account record, memberships, and the messages you sent are deleted from our database. Unions you created may be deleted along with it, and other shared union material may remain. Our database provider may keep backups for a period."
+      "body": "Your account data is kept for as long as your account exists. When you delete your account, your account record, your memberships, the messages you sent, and your vote responses are deleted from our database. Unions you created, and documents and votes you started, stay for their other members. Our database provider may keep backups for a period."
     },
     "rights": {
       "title": "Your Rights",

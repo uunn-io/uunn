@@ -1096,7 +1096,7 @@
       "emailHint": "Opcional, y se guarda en tu cuenta. Por ahora uunn no envía correos. <strong>No sirve para recuperar la contraseña</strong>: para eso está tu clave de recuperación. Considera un correo anónimo, como Proton Mail u Ocultar mi correo de Apple.",
       "save": "Guardar cambios",
       "delete": "Eliminar cuenta",
-      "sure": "¿Seguro? Es permanente. Los sindicatos que hayas creado pueden eliminarse para todas las personas que están en ellos.",
+      "sure": "¿Seguro? Es permanente. Tus sindicatos seguirán existiendo para los demás miembros, así que si eres la única persona administradora de alguno, nombra antes a otra.",
       "yesDelete": "Sí, eliminar",
       "cancel": "Cancelar",
       "saved": "¡Perfil guardado!",
@@ -1338,7 +1338,7 @@
     },
     "retention": {
       "title": "Conservación de los datos",
-      "body": "Los datos de tu cuenta se conservan mientras la cuenta exista. Cuando la eliminas, se borran de nuestra base de datos el registro de tu cuenta, tus membresías y los mensajes que enviaste. Los sindicatos que hayas creado pueden eliminarse junto con ella, y otro material compartido del sindicato puede permanecer. Nuestro proveedor de base de datos puede conservar copias de seguridad durante un tiempo."
+      "body": "Los datos de tu cuenta se conservan mientras la cuenta exista. Cuando la eliminas, se borran de nuestra base de datos el registro de tu cuenta, tus membresías, los mensajes que enviaste y tus respuestas en las votaciones. Los sindicatos que creaste, y los documentos y votaciones que iniciaste, permanecen para los demás miembros. Nuestro proveedor de base de datos puede conservar copias de seguridad durante un tiempo."
     },
     "rights": {
       "title": "Tus derechos",
