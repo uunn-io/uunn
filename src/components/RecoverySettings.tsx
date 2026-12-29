@@ -91,7 +91,7 @@ export function RecoverySettings({
         setPending(true);
         try {
             // 1. Recover the private key JWK via the password vault.
-            const vaultData = await getVaultAction(user.displayName);
+            const vaultData = await getVaultAction();
             if (!vaultData?.encryptedVault || !vaultData?.vaultSalt) {
                 setError(t('errors.vault'));
                 setPending(false);

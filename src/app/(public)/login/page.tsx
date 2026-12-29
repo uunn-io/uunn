@@ -3,14 +3,14 @@
 import { useState, useEffect, Suspense } from 'react';
 import { signIn } from 'next-auth/react';
 import Link from 'next/link';
-import { register, getVaultAction, upgradeVaultAction } from '@/lib/actions';
+import { register, getVaultAction } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { toast } from "sonner";
 import { useSearchParams, useRouter } from 'next/navigation';
 import {
     generateUserKeyPair, exportKey, encryptVault, decryptVault,
-    importPrivateKey, getVaultVersion,
+    importPrivateKey,
     generateRecoveryMnemonic, encryptVaultWithMnemonic, encryptRecoveryKeyForStorage,
     recoveryMnemonicDigest,
 } from '@/lib/crypto';
@@ -198,40 +198,30 @@ function LoginForm() {
         }
     };
 
+    // Bring the private key into memory, using the session the sign-in just made.
+    // A failure here does not undo the sign-in: the unlock screen asks again.
+    const openVault = async () => {
+        try {
+            const vaultData = await getVaultAction();
+            if (!vaultData) return;
+            const decryptedJwk = await decryptVault(vaultData.encryptedVault, password, vaultData.vaultSalt);
+            cachePrivateKey(await importPrivateKey(decryptedJwk));
+
+            if (vaultData.publicKey) {
+                sessionStorage.setItem(STORAGE_KEYS.PUBLIC_KEY, vaultData.publicKey);
+            }
+        } catch {
+            // Vault fetch or decryption failed.
+        }
+    };
+
     const handleLoginSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
-        try {
-            const vaultData = await getVaultAction(username);
-            if (vaultData && vaultData.encryptedVault && vaultData.vaultSalt) {
-                try {
-                    const decryptedJwk = await decryptVault(vaultData.encryptedVault, password, vaultData.vaultSalt);
-                    const importedPriv = await importPrivateKey(decryptedJwk);
-                    cachePrivateKey(importedPriv);
-
-                    if (vaultData.publicKey) {
-                        sessionStorage.setItem(STORAGE_KEYS.PUBLIC_KEY, vaultData.publicKey);
-                    }
-
-                    if (getVaultVersion(vaultData.encryptedVault) === 1) {
-                        try {
-                            const { vault: newVault, salt: newSalt } = await encryptVault(decryptedJwk, password);
-                            await upgradeVaultAction(newVault, newSalt);
-                        } catch {
-                            // Non-fatal
-                        }
-                    }
-                } catch {
-                    // Wrong password or corrupt vault — server-side auth decides.
-                }
-            }
-        } catch {
-            // Vault fetch failed — server-side auth still runs.
-        }
-
         setIsPending(true);
         setErrorMessage(undefined);
         try {
+            // The password is checked first. The vault is only handed to a signed-in person.
             const result = await signIn('credentials', {
                 username: formData.get('username') as string,
                 password: formData.get('password') as string,
@@ -241,6 +231,7 @@ function LoginForm() {
                 setErrorMessage(t('errors.invalidCredentials'));
                 setIsPending(false);
             } else {
+                await openVault();
                 router.push(redirectTo);
             }
         } catch {

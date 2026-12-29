@@ -54,7 +54,7 @@ export function UnlockGate({ children }: { children: React.ReactNode }) {
         setSubmitting(true);
         setError(null);
         try {
-            const vaultData = await getVaultAction(username);
+            const vaultData = await getVaultAction();
             if (!vaultData || !vaultData.encryptedVault || !vaultData.vaultSalt) {
                 setError(t("errors.vault"));
                 return;

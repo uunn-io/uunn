@@ -4,7 +4,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
  * Regression tests for three smaller server-action fixes:
  *  - updateUnionSettingsAction must only write validated fields
  *  - the Gemini endpoints must cap input and rate-limit per user
- *  - getVaultAction's decoy response must look like a real one
+ *  - getVaultAction must give a signed-in person their own vault and nobody anything else
  */
 
 const generateContent = vi.fn(async () => ({ response: { text: () => 'drafted text' } }));
@@ -158,44 +158,39 @@ describe('Gemini endpoints', () => {
     });
 });
 
-describe('getVaultAction decoy', () => {
-    const realKey = JSON.stringify({
-        alg: 'RSA-OAEP-256', e: 'AQAB', ext: true, key_ops: ['encrypt'], kty: 'RSA', n: 'A'.repeat(342),
+describe('getVaultAction', () => {
+    const ME = id(100);
+    const SOMEONE = id(200);
+    const mine = { id: ME, username: 'me', encrypted_vault: 'my-vault', vault_salt: 'bXk=', public_key: 'my-key' };
+    const theirs = { id: SOMEONE, username: 'victim', encrypted_vault: 'their-vault', vault_salt: 'dGg=', public_key: 'their-key' };
+
+    beforeEach(() => {
+        db.Users = [theirs, mine];
     });
 
-    it('returns the same response shape for unknown and known users', async () => {
-        db.Users = [{
-            username: 'real-user',
-            encrypted_vault: 'vault-blob',
-            vault_salt: 'c2FsdA==',
-            public_key: realKey,
-        }];
-
-        const real = await getVaultAction('real-user');
-        const fake = await getVaultAction('nobody-by-this-name');
-
-        expect(Object.keys(fake).sort()).toEqual(Object.keys(real).sort());
-        expect(real.publicKey).toBe(realKey);
-        // The oracle: the decoy used to return `null` here.
-        expect(typeof fake.publicKey).toBe('string');
+    it('gives nothing to someone who is not signed in', async () => {
+        (auth as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(null);
+        expect(await getVaultAction()).toBeNull();
     });
 
-    it('decoy public key looks like a real RSA-2048 JWK', async () => {
-        const fake = await getVaultAction('ghost-1');
-        const jwk = JSON.parse(fake.publicKey as string);
-        expect(jwk).toMatchObject({ kty: 'RSA', e: 'AQAB', alg: 'RSA-OAEP-256', ext: true, key_ops: ['encrypt'] });
-        expect(jwk.n).toHaveLength(342); // 256 bytes, base64url, no padding
-        const n = Buffer.from(jwk.n, 'base64url');
-        expect(n).toHaveLength(256);
-        expect(n[0] & 0x80).toBe(0x80); // top bit set, like a real 2048-bit modulus
-        expect(n[255] & 1).toBe(1); // odd
+    it('gives a signed-in person their own vault', async () => {
+        signIn(ME);
+        expect(await getVaultAction()).toEqual({ encryptedVault: 'my-vault', vaultSalt: 'bXk=', publicKey: 'my-key' });
     });
 
-    it('decoy is stable per username and differs between usernames', async () => {
-        const a1 = await getVaultAction('ghost-a');
-        const a2 = await getVaultAction('ghost-a');
-        const b = await getVaultAction('ghost-b');
-        expect(a1.publicKey).toBe(a2.publicKey);
-        expect(a1.publicKey).not.toBe(b.publicKey);
+    it('cannot be asked for another person\'s vault, whatever is sent with the call', async () => {
+        const call = getVaultAction as unknown as (who: string) => ReturnType<typeof getVaultAction>;
+        signIn(ME);
+        expect((await call('victim'))?.encryptedVault).toBe('my-vault');
+        (auth as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(null);
+        expect(await call('victim')).toBeNull();
+    });
+
+    it('gives nothing for an account that has no vault, or no longer exists', async () => {
+        db.Users = [{ id: ME, username: 'me', encrypted_vault: null, vault_salt: null, public_key: null }];
+        signIn(ME);
+        expect(await getVaultAction()).toBeNull();
+        db.Users = [];
+        expect(await getVaultAction()).toBeNull();
     });
 });

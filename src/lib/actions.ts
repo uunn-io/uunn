@@ -5,7 +5,6 @@ import { AuthError } from 'next-auth';
 import { isRedirectError } from 'next/dist/client/components/redirect-error';
 import { z } from 'zod';
 import bcrypt from 'bcryptjs';
-import crypto from 'node:crypto';
 import { supabaseAdmin } from '@/lib/supabase';
 import { rateLimit } from '@/lib/rate-limit';
 import { logError } from '@/lib/log';
@@ -232,115 +231,35 @@ export async function deleteAccountAction() {
 }
 
 /**
- * Look up the on-server vault for a given username, used by the client to
- * derive the user's private key from their password.
+ * The signed-in person's own encrypted vault, and nobody else's.
  *
- * Enumeration resistance (C6): the response shape is identical for known
- * and unknown usernames (including a plausible-looking public key). For
- * unknown users we synthesize a deterministic decoy vault from
- * HMAC(AUTH_SECRET, username) so:
- *
- *   - Probing the same username twice returns the same blob (a rotating
- *     blob would itself signal "fake").
- *   - Decryption fails with the same error path as a wrong password against
- *     a real vault, so the attacker cannot distinguish "user does not exist"
- *     from "user exists but wrong password" without a successful login.
- *
- * Per-IP and per-username rate limits further slow any enumeration attempt.
+ * It takes no username on purpose. The vault is the person's private key,
+ * encrypted under their password; anyone holding a copy can try passwords
+ * against it at their leisure, so it is handed out only after the server has
+ * checked the password (sign-in), and only to the account that signed in.
+ * To anyone else there is nothing here: the answer is null.
  */
-export async function getVaultAction(username: string) {
-    const ip = await getClientIp();
-
-    // Per-IP limit catches the "probe many usernames" pattern that a per-username
-    // limit alone misses.
-    {
-        const { allowed } = rateLimit(`vault-ip:${ip}`, 60, 60_000);
-        if (!allowed) return decoyVault(username);
-    }
-    // Per-username limit: 10 per minute (existing).
-    {
-        const { allowed } = rateLimit(`vault:${username}`, 10, 60_000);
-        if (!allowed) return decoyVault(username);
-    }
+export async function getVaultAction(): Promise<{
+    encryptedVault: string;
+    vaultSalt: string;
+    publicKey: string | null;
+} | null> {
+    const session = await auth();
+    if (!session?.user?.id) return null;
 
     const { data } = await supabaseAdmin
         .from('Users')
         .select('encrypted_vault, vault_salt, public_key')
-        .eq('username', username)
+        .eq('id', session.user.id)
         .single();
 
-    if (!data || !data.encrypted_vault || !data.vault_salt) {
-        return decoyVault(username);
-    }
+    if (!data?.encrypted_vault || !data.vault_salt) return null;
 
     return {
         encryptedVault: data.encrypted_vault,
         vaultSalt: data.vault_salt,
         publicKey: data.public_key,
     };
-}
-
-/**
- * Deterministic decoy vault for an unknown username. Same shape as a real
- * vault response so enumeration via response shape, size, or timing is
- * harder. Decryption will fail downstream with the same error as a real
- * wrong-password attempt.
- */
-function decoyVault(username: string): {
-    encryptedVault: string;
-    vaultSalt: string;
-    publicKey: string;
-} {
-    const secret = process.env.AUTH_SECRET || 'uunn-decoy-fallback-secret';
-    const seed = crypto.createHmac('sha256', secret).update(`vault:${username}`).digest();
-
-    // Sizes mirror a real v2 vault for an RSA-2048 private key.
-    // (~1700-byte JWK → after PBKDF2/AES-GCM + JSON envelope + base64 ≈ 2400 chars)
-    const fakeIv = seed.subarray(0, 12).toString('base64');
-    const ctLen = 2400; // bytes of synthetic ciphertext base64
-    const ct = crypto
-        .createHmac('sha256', secret)
-        .update(`ct:${username}`)
-        .digest()
-        .toString('base64')
-        .repeat(40)
-        .slice(0, ctLen);
-    const envelope = JSON.stringify({
-        v: 2,
-        kdf: 'PBKDF2-SHA256',
-        iter: 600_000,
-        iv: fakeIv,
-        ct,
-    });
-    const encryptedVault = Buffer.from(envelope, 'utf-8').toString('base64');
-    const vaultSalt = seed.subarray(12, 28).toString('base64');
-
-    return { encryptedVault, vaultSalt, publicKey: decoyPublicKey(secret, username) };
-}
-
-/**
- * A fake RSA-2048 public key (JWK, serialized the way the client stores real
- * ones) that is stable per username. A real vault response carries the user's
- * public key, so a decoy that returned `null` there told an attacker exactly
- * which usernames were fake. The modulus is just HMAC output shaped like one
- * (top bit set, odd); it is never used for anything — the client only keeps
- * the key after the vault decrypts, and a decoy vault never does.
- */
-function decoyPublicKey(secret: string, username: string): string {
-    const n = Buffer.concat(
-        Array.from({ length: 8 }, (_, i) =>
-            crypto.createHmac('sha256', secret).update(`vault-pk:${i}:${username}`).digest()),
-    );
-    n[0] |= 0x80;
-    n[n.length - 1] |= 0x01;
-    return JSON.stringify({
-        alg: 'RSA-OAEP-256',
-        e: 'AQAB',
-        ext: true,
-        key_ops: ['encrypt'],
-        kty: 'RSA',
-        n: n.toString('base64url'),
-    });
 }
 
 /**
